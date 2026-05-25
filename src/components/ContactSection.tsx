@@ -4,51 +4,51 @@ import { ContactForm } from "@/components/ContactForm";
 
 export function ContactSection() {
   return (
-    <section id="contact" className="scroll-mt-20 bg-cream-soft py-20">
-      <div className="container-page">
+    <section id="contact" className="scroll-mt-24 bg-paper py-24">
+      <div className="container-prose">
         <SectionHeading
           eyebrow="Contact"
-          title="Ne găsești aici"
-          subtitle="Sună-ne, scrie-ne sau treci pe la noi. Suntem bucuroși să te primim."
-          center
+          title="Ne găsești"
+          italic="aici"
         />
 
-        <div className="mt-12 grid gap-8 lg:grid-cols-2">
-          {/* Info + hartă */}
-          <div className="space-y-6">
-            <div className="grid gap-4 sm:grid-cols-2">
-              <InfoCard label="Telefon">
-                <a href={phoneHref} className="text-lg font-semibold text-ink hover:text-brand-dark">
+        <div className="mt-14 grid gap-14 lg:grid-cols-[1fr_1fr]">
+          {/* Info column, no cards, ruled list */}
+          <div>
+            <dl className="space-y-6">
+              <Row label="Telefon">
+                <a href={phoneHref} className="link-underline font-serif text-lg text-ink">
                   {site.phone}
                 </a>
-              </InfoCard>
-              <InfoCard label="Email">
-                <a href={`mailto:${site.email}`} className="break-all font-semibold text-ink hover:text-brand-dark">
+              </Row>
+              <Row label="Email">
+                <a href={`mailto:${site.email}`} className="link-underline font-serif text-lg text-ink break-all">
                   {site.email}
                 </a>
-              </InfoCard>
-              <InfoCard label="Adresă">
-                <a href={site.mapsUrl} target="_blank" rel="noreferrer" className="font-semibold text-ink hover:text-brand-dark">
+              </Row>
+              <Row label="Adresă">
+                <a href={site.mapsUrl} target="_blank" rel="noreferrer" className="link-underline font-serif text-lg text-ink">
                   {addressLine}
                 </a>
-              </InfoCard>
-              <InfoCard label="Program">
-                <ul className="text-sm text-ink/70">
+              </Row>
+              <Row label="Program">
+                <ul className="space-y-1">
                   {site.hours.map((h) => (
-                    <li key={h.days}>
-                      {h.days}: <span className="text-ink">{h.time}</span>
+                    <li key={h.days} className="flex justify-between gap-3 font-serif text-base">
+                      <span className="text-ink-soft">{h.days}</span>
+                      <span className="text-ink">{h.time}</span>
                     </li>
                   ))}
                 </ul>
-              </InfoCard>
-            </div>
+              </Row>
+            </dl>
 
-            <div className="overflow-hidden rounded-2xl border border-ink/10">
+            <div className="mt-10 overflow-hidden border border-rule">
               <iframe
                 title="Hartă locație"
                 src={site.mapsEmbedUrl}
                 width="100%"
-                height="260"
+                height="280"
                 style={{ border: 0 }}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
@@ -56,13 +56,19 @@ export function ContactSection() {
             </div>
           </div>
 
-          {/* Formular mesaj */}
-          <div className="rounded-2xl border border-ink/10 bg-white p-6 sm:p-8">
-            <h3 className="font-display text-xl font-semibold text-ink">Trimite-ne un mesaj</h3>
-            <p className="mb-5 mt-1 text-sm text-ink/60">
-              Pentru rezervări folosește pagina dedicată. Aici poți întreba orice altceva.
+          {/* Form column, no card wrap, baseline editorial */}
+          <div>
+            <p className="eyebrow">Mesaj</p>
+            <h3 className="headline mt-3 text-3xl text-ink">
+              Trimite-ne <span className="headline-italic text-terracotta">un rând</span>
+            </h3>
+            <p className="mt-3 text-sm text-ink-soft prose-measure">
+              Pentru rezervări folosește pagina dedicată. Aici poți întreba orice altceva,
+              de la grupuri mari la întrebări despre meniu.
             </p>
-            <ContactForm />
+            <div className="mt-8">
+              <ContactForm />
+            </div>
           </div>
         </div>
       </div>
@@ -70,11 +76,11 @@ export function ContactSection() {
   );
 }
 
-function InfoCard({ label, children }: { label: string; children: React.ReactNode }) {
+function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="rounded-2xl border border-ink/10 bg-white p-5">
-      <p className="text-xs font-semibold uppercase tracking-[0.15em] text-brand-dark">{label}</p>
-      <div className="mt-1.5">{children}</div>
+    <div className="grid grid-cols-[auto_1fr] gap-x-6 items-baseline border-b border-rule pb-5">
+      <dt className="eyebrow self-start pt-1.5">{label}</dt>
+      <dd>{children}</dd>
     </div>
   );
 }

@@ -32,13 +32,15 @@ export function ContactForm() {
 
   if (status === "success") {
     return (
-      <div className="rounded-2xl border border-green-200 bg-green-50 p-6 text-center text-ink">
-        <p className="text-3xl">✅</p>
-        <p className="mt-2 font-medium">Mesaj trimis! Revenim cât de curând.</p>
+      <div className="border border-olive/40 bg-olive/5 p-8">
+        <p className="headline text-3xl text-olive">Mesaj trimis.</p>
+        <p className="mt-3 text-sm text-ink-soft">
+          Revenim cât de curând cu un răspuns.
+        </p>
         <button
           type="button"
           onClick={() => setStatus("idle")}
-          className="mt-4 text-sm font-semibold text-brand-dark underline-offset-4 hover:underline"
+          className="link-underline mt-5 text-sm italic font-serif"
         >
           Trimite alt mesaj
         </button>
@@ -47,37 +49,45 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="grid gap-4">
-      <input
-        required
-        value={form.name}
-        onChange={update("name")}
-        placeholder="Numele tău"
-        className={inputClass}
-      />
-      <input
-        required
-        type="email"
-        value={form.email}
-        onChange={update("email")}
-        placeholder="Email"
-        className={inputClass}
-      />
-      <textarea
-        required
-        rows={4}
-        value={form.message}
-        onChange={update("message")}
-        placeholder="Mesajul tău..."
-        className={inputClass}
-      />
+    <form onSubmit={handleSubmit} className="grid gap-6">
+      <Field label="Numele tău">
+        <input
+          required
+          value={form.name}
+          onChange={update("name")}
+          placeholder="Andrei Popescu"
+          className="input-editorial"
+        />
+      </Field>
+      <Field label="Email">
+        <input
+          required
+          type="email"
+          value={form.email}
+          onChange={update("email")}
+          placeholder="email@exemplu.ro"
+          className="input-editorial"
+        />
+      </Field>
+      <Field label="Mesajul tău">
+        <textarea
+          required
+          rows={4}
+          value={form.message}
+          onChange={update("message")}
+          placeholder="Întrebări, comentarii, sugestii..."
+          className="input-editorial resize-none"
+        />
+      </Field>
       {status === "error" && (
-        <p className="text-sm text-red-600">Eroare la trimitere. Încearcă din nou.</p>
+        <p className="text-sm italic font-serif text-terracotta">
+          Eroare la trimitere. Încearcă din nou.
+        </p>
       )}
       <button
         type="submit"
         disabled={status === "sending"}
-        className="rounded-full bg-ink px-6 py-3 font-semibold text-cream transition-colors hover:bg-ink-soft disabled:opacity-60"
+        className="btn-primary mt-2 self-start disabled:opacity-60"
       >
         {status === "sending" ? "Se trimite..." : "Trimite mesajul"}
       </button>
@@ -85,5 +95,11 @@ export function ContactForm() {
   );
 }
 
-const inputClass =
-  "w-full rounded-lg border border-ink/15 bg-white px-4 py-2.5 text-ink outline-none transition-colors focus:border-brand";
+function Field({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <label className="block">
+      <span className="eyebrow mb-2 block">{label}</span>
+      {children}
+    </label>
+  );
+}

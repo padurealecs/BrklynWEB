@@ -24,7 +24,6 @@ export function ReservationForm() {
     (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
       setForm((f) => ({ ...f, [field]: e.target.value }));
 
-  // Mesaj pre-completat pentru WhatsApp (funcționează imediat, fără server).
   const whatsappText = encodeURIComponent(
     `Bună! Aș dori o rezervare la ${site.name} ${site.city}:\n` +
       `• Nume: ${form.name}\n` +
@@ -54,29 +53,20 @@ export function ReservationForm() {
 
   if (status === "success") {
     return (
-      <div className="rounded-2xl border border-green-200 bg-green-50 p-8 text-center">
-        <p className="text-4xl">✅</p>
-        <h3 className="mt-3 font-display text-2xl font-bold text-ink">
-          Cerere trimisă!
+      <div className="border border-olive/40 bg-olive/5 p-10">
+        <p className="eyebrow text-olive">Confirmare</p>
+        <h3 className="headline mt-3 text-4xl text-ink">
+          Cerere trimisă, <span className="headline-italic text-terracotta">mulțumim</span>.
         </h3>
-        <p className="mt-2 text-ink/70">
-          Te vom contacta în scurt timp la <strong>{form.phone}</strong> pentru
-          confirmare. Mulțumim, {form.name.split(" ")[0] || "drag client"}!
+        <p className="mt-4 max-w-md text-base text-ink-soft">
+          Te contactăm telefonic la <span className="font-medium text-ink">{form.phone}</span> pentru
+          confirmare, {form.name.split(" ")[0] || "drag client"}.
         </p>
-        <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
-          <a
-            href={whatsappHref}
-            target="_blank"
-            rel="noreferrer"
-            className="rounded-full bg-green-600 px-6 py-3 font-semibold text-white hover:bg-green-700"
-          >
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <a href={whatsappHref} target="_blank" rel="noreferrer" className="btn-primary">
             Trimite și pe WhatsApp
           </a>
-          <button
-            type="button"
-            onClick={() => setStatus("idle")}
-            className="rounded-full border border-ink/20 px-6 py-3 font-semibold text-ink hover:border-brand"
-          >
+          <button type="button" onClick={() => setStatus("idle")} className="btn-outline">
             Rezervare nouă
           </button>
         </div>
@@ -85,68 +75,31 @@ export function ReservationForm() {
   }
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      className="grid gap-4 rounded-2xl border border-ink/10 bg-white p-6 sm:p-8"
-    >
-      <div className="grid gap-4 sm:grid-cols-2">
+    <form onSubmit={handleSubmit} className="grid gap-7">
+      <div className="grid gap-7 sm:grid-cols-2">
         <Field label="Nume complet" required>
-          <input
-            required
-            value={form.name}
-            onChange={update("name")}
-            placeholder="Popescu Andrei"
-            className={inputClass}
-          />
+          <input required value={form.name} onChange={update("name")} placeholder="Popescu Andrei" className="input-editorial" />
         </Field>
         <Field label="Telefon" required>
-          <input
-            required
-            type="tel"
-            value={form.phone}
-            onChange={update("phone")}
-            placeholder="07xx xxx xxx"
-            className={inputClass}
-          />
+          <input required type="tel" value={form.phone} onChange={update("phone")} placeholder="07xx xxx xxx" className="input-editorial" />
         </Field>
       </div>
 
       <Field label="Email (opțional)">
-        <input
-          type="email"
-          value={form.email}
-          onChange={update("email")}
-          placeholder="email@exemplu.ro"
-          className={inputClass}
-        />
+        <input type="email" value={form.email} onChange={update("email")} placeholder="email@exemplu.ro" className="input-editorial" />
       </Field>
 
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid gap-7 sm:grid-cols-3">
         <Field label="Data" required>
-          <input
-            required
-            type="date"
-            min={todayISO()}
-            value={form.date}
-            onChange={update("date")}
-            className={inputClass}
-          />
+          <input required type="date" min={todayISO()} value={form.date} onChange={update("date")} className="input-editorial" />
         </Field>
         <Field label="Ora" required>
-          <input
-            required
-            type="time"
-            value={form.time}
-            onChange={update("time")}
-            className={inputClass}
-          />
+          <input required type="time" value={form.time} onChange={update("time")} className="input-editorial" />
         </Field>
         <Field label="Persoane" required>
-          <select required value={form.guests} onChange={update("guests")} className={inputClass}>
+          <select required value={form.guests} onChange={update("guests")} className="input-editorial">
             {Array.from({ length: 12 }, (_, i) => i + 1).map((n) => (
-              <option key={n} value={n}>
-                {n} {n === 1 ? "persoană" : "persoane"}
-              </option>
+              <option key={n} value={n}>{n} {n === 1 ? "persoană" : "persoane"}</option>
             ))}
             <option value="13+">13+ (eveniment)</option>
           </select>
@@ -154,47 +107,29 @@ export function ReservationForm() {
       </div>
 
       <Field label="Observații (opțional)">
-        <textarea
-          rows={3}
-          value={form.notes}
-          onChange={update("notes")}
-          placeholder="Masă lângă fereastră, zi de naștere, scaun pentru copil..."
-          className={inputClass}
-        />
+        <textarea rows={3} value={form.notes} onChange={update("notes")} placeholder="Masă lângă fereastră, zi de naștere, scaun pentru copil..." className="input-editorial resize-none" />
       </Field>
 
       {status === "error" && (
-        <p className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
-          A apărut o eroare la trimitere. Te rugăm încearcă pe WhatsApp sau sună-ne direct.
+        <p className="text-sm italic font-serif text-terracotta">
+          A apărut o eroare la trimitere. Încearcă pe WhatsApp sau sună direct.
         </p>
       )}
 
-      <div className="mt-2 flex flex-col gap-3 sm:flex-row">
-        <button
-          type="submit"
-          disabled={status === "sending"}
-          className="flex-1 rounded-full bg-brand px-6 py-3.5 font-semibold text-ink transition-colors hover:bg-brand-dark disabled:opacity-60"
-        >
+      <div className="mt-4 flex flex-col gap-3 sm:flex-row">
+        <button type="submit" disabled={status === "sending"} className="btn-primary flex-1 justify-center disabled:opacity-60">
           {status === "sending" ? "Se trimite..." : "Trimite cererea de rezervare"}
         </button>
-        <a
-          href={whatsappHref}
-          target="_blank"
-          rel="noreferrer"
-          className="flex items-center justify-center gap-2 rounded-full border border-green-600 px-6 py-3.5 font-semibold text-green-700 transition-colors hover:bg-green-50"
-        >
+        <a href={whatsappHref} target="_blank" rel="noreferrer" className="btn-outline flex-1 justify-center">
           Rezervă pe WhatsApp
         </a>
       </div>
-      <p className="text-center text-xs text-ink/50">
+      <p className="text-center text-xs italic font-serif text-ink-soft">
         Îți confirmăm rezervarea telefonic. Pentru grupuri mari, sună-ne direct.
       </p>
     </form>
   );
 }
-
-const inputClass =
-  "w-full rounded-lg border border-ink/15 bg-cream/40 px-4 py-2.5 text-ink outline-none transition-colors focus:border-brand focus:bg-white";
 
 function Field({
   label,
@@ -207,9 +142,9 @@ function Field({
 }) {
   return (
     <label className="block">
-      <span className="mb-1.5 block text-sm font-medium text-ink/80">
+      <span className="eyebrow mb-2 block">
         {label}
-        {required && <span className="text-brick"> *</span>}
+        {required && <span className="text-terracotta"> *</span>}
       </span>
       {children}
     </label>

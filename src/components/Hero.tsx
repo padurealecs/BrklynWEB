@@ -1,69 +1,66 @@
+import Image from "next/image";
 import Link from "next/link";
 import { site, phoneHref } from "@/data/site";
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden bg-ink text-cream">
-      {/* Accent decorativ */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-brand/20 blur-3xl"
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -bottom-40 -left-24 h-96 w-96 rounded-full bg-brick/20 blur-3xl"
-      />
+    <section className="relative bg-paper">
+      <div className="container-prose pt-12 pb-20 md:pt-20 md:pb-28">
+        {/* Editorial masthead, asymmetric */}
+        <div className="grid items-end gap-8 md:grid-cols-[1fr_auto] md:gap-10">
+          <p className="eyebrow">
+            Brooklyn, {site.city}, est. {site.openedYear}
+          </p>
+          <p className="text-sm italic font-serif text-ink-soft md:text-right">
+            Bucătărie americană, porții generoase, copii bineveniți.
+          </p>
+        </div>
 
-      <div className="container-page relative grid items-center gap-10 py-20 md:grid-cols-2 md:py-28">
-        <div>
-          <p className="inline-flex items-center gap-2 rounded-full border border-brand/40 px-4 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-brand">
-            American Kitchen · Est. {site.openedYear}
+        <div className="rule mt-5" />
+
+        <h1 className="headline-large mt-10 text-[clamp(3rem,8.5vw,6.75rem)] text-ink">
+          Burgeri, grills și
+          <br />
+          <span className="headline-italic text-terracotta">{" "}seri lungi{" "}</span>
+          în inima Timișoarei.
+        </h1>
+
+        <div className="mt-12 grid gap-12 md:grid-cols-[1.15fr_1fr]">
+          <p className="lede prose-measure">
+            Un colț de Brooklyn cu carne maturată, paste proaspete și un loc primitor unde
+            zona de joacă pentru cei mici e parte din decor. Deschis aproape în
+            fiecare seară, până târziu vineri și sâmbătă.
           </p>
-          <h1 className="mt-5 font-display text-5xl font-bold leading-[1.05] sm:text-6xl">
-            {site.tagline}
-          </h1>
-          <p className="mt-5 max-w-md text-lg leading-relaxed text-cream/75">
-            {site.description}
-          </p>
-          <div className="mt-8 flex flex-wrap gap-4">
-            <Link
-              href="/rezervari"
-              className="rounded-full bg-brand px-7 py-3 font-semibold text-ink transition-colors hover:bg-brand-dark"
-            >
-              Rezervă o masă
-            </Link>
-            <Link
-              href="/meniu"
-              className="rounded-full border border-cream/30 px-7 py-3 font-semibold text-cream transition-colors hover:border-brand hover:text-brand"
-            >
-              Vezi meniul
-            </Link>
+
+          <div className="flex flex-col items-start gap-3 md:items-end">
+            <div className="flex flex-wrap gap-3 md:justify-end">
+              <Link href="/rezervari" className="btn-primary">
+                Rezervă o masă
+              </Link>
+              <Link href="/meniu" className="btn-outline">
+                Vezi meniul
+              </Link>
+            </div>
             <a
               href={phoneHref}
-              className="rounded-full px-3 py-3 font-semibold text-cream/80 underline-offset-4 hover:text-brand hover:underline"
+              className="link-underline mt-1 font-serif italic text-ink-soft"
             >
-              {site.phone}
+              sau sună la {site.phone}
             </a>
           </div>
         </div>
+      </div>
 
-        {/* Card "vizual" — înlocuiește ușor cu o imagine reală a localului */}
-        <div className="relative">
-          <div className="aspect-[4/5] w-full rounded-3xl border border-white/10 bg-gradient-to-br from-ink-soft to-brick/30 p-8">
-            <div className="flex h-full flex-col justify-between">
-              <span className="font-display text-7xl text-brand/30">“</span>
-              <div>
-                <p className="font-display text-2xl leading-snug">
-                  Gust autentic american, în inima Timișoarei.
-                </p>
-                <p className="mt-4 text-sm uppercase tracking-[0.2em] text-cream/50">
-                  Burgers · Grills · Pasta · Kids zone
-                </p>
-              </div>
-            </div>
-          </div>
-          {/* 📸 TODO: înlocuiește cardul de mai sus cu <Image> și o poză reală a localului */}
-        </div>
+      {/* Wide photo, full-bleed bottom */}
+      <div className="relative h-[40vh] min-h-[320px] w-full md:h-[55vh]">
+        <Image
+          src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=1800&q=85"
+          alt="Restaurant interior, masă pregătită"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover"
+        />
       </div>
     </section>
   );

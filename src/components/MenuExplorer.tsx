@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { menu, menuCategories } from "@/data/menu";
-import { MenuItemCard } from "@/components/MenuCard";
+import { MenuItemRow } from "@/components/MenuCard";
 
 export function MenuExplorer() {
   const [active, setActive] = useState<string>("toate");
@@ -12,16 +12,16 @@ export function MenuExplorer() {
 
   return (
     <div>
-      {/* Filtre pe categorii */}
-      <div className="sticky top-16 z-30 -mx-5 mb-10 overflow-x-auto bg-cream/90 px-5 py-3 backdrop-blur">
-        <div className="flex gap-2">
-          <FilterButton
+      {/* Filter, sticky strip */}
+      <div className="sticky top-20 z-30 -mx-6 mb-14 border-y border-rule bg-paper/95 px-6 py-3 backdrop-blur">
+        <div className="flex flex-wrap gap-x-5 gap-y-2">
+          <FilterPill
             label="Toate"
             active={active === "toate"}
             onClick={() => setActive("toate")}
           />
           {menuCategories.map((c) => (
-            <FilterButton
+            <FilterPill
               key={c.id}
               label={c.title}
               active={active === c.id}
@@ -31,21 +31,23 @@ export function MenuExplorer() {
         </div>
       </div>
 
-      {/* Categorii + produse */}
-      <div className="space-y-14">
+      <div className="space-y-20">
         {visible.map((category) => (
-          <section key={category.id} id={category.id} className="scroll-mt-28">
-            <div className="mb-5 flex items-baseline justify-between gap-4 border-b border-ink/10 pb-3">
-              <h2 className="font-display text-2xl font-bold text-ink sm:text-3xl">
+          <section key={category.id} id={category.id} className="scroll-mt-32">
+            <header className="mb-3 grid items-end gap-2 md:grid-cols-[auto_1fr] md:gap-8">
+              <h2 className="headline text-[clamp(2rem,4.5vw,3.25rem)] text-ink">
                 {category.title}
               </h2>
               {category.blurb && (
-                <p className="hidden text-sm text-ink/50 sm:block">{category.blurb}</p>
+                <p className="italic font-serif text-ink-soft md:text-right">
+                  {category.blurb}
+                </p>
               )}
-            </div>
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            </header>
+            <div className="rule-strong mb-3" />
+            <div className="divide-y divide-rule">
               {category.items.map((item) => (
-                <MenuItemCard key={item.name} item={item} />
+                <MenuItemRow key={item.name} item={item} />
               ))}
             </div>
           </section>
@@ -55,7 +57,7 @@ export function MenuExplorer() {
   );
 }
 
-function FilterButton({
+function FilterPill({
   label,
   active,
   onClick,
@@ -68,13 +70,16 @@ function FilterButton({
     <button
       type="button"
       onClick={onClick}
-      className={`whitespace-nowrap rounded-full border px-4 py-1.5 text-sm font-medium transition-colors ${
+      className={`relative whitespace-nowrap text-sm transition-colors ${
         active
-          ? "border-brand bg-brand text-ink"
-          : "border-ink/15 bg-white text-ink/70 hover:border-brand hover:text-brand-dark"
+          ? "text-terracotta font-medium"
+          : "text-ink-soft hover:text-ink"
       }`}
     >
       {label}
+      {active && (
+        <span className="absolute -bottom-3 left-0 right-0 h-0.5 bg-terracotta" />
+      )}
     </button>
   );
 }
