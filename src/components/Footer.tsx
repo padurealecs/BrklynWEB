@@ -3,87 +3,82 @@ import { site, phoneHref, addressLine } from "@/data/site";
 
 export function Footer() {
   return (
-    <footer className="bg-ink text-cream/80">
-      <div className="container-page grid gap-10 py-14 md:grid-cols-3">
-        {/* Brand + descriere */}
-        <div>
-          <p className="font-display text-2xl font-bold text-cream">
-            {site.name}
-            <span className="text-brand">.</span>{" "}
-            <span className="text-sm font-sans uppercase tracking-[0.2em] text-cream/60">
-              {site.city}
-            </span>
+    <footer className="relative bg-ink text-cream/80">
+      {/* Top — giant brand wordmark */}
+      <div className="container-wide border-t border-ink-mid pt-16 pb-10">
+        <p className="display-huge text-[clamp(4rem,12vw,12rem)] leading-none text-cream/95">
+          {site.name}<span className="text-neon">.</span>
+        </p>
+        <p className="eyebrow mt-2 text-mustard">{site.city} — Open late</p>
+      </div>
+
+      <div className="container-wide grid gap-12 border-t border-ink-mid py-14 md:grid-cols-4">
+        <div className="md:col-span-2">
+          <p className="editorial max-w-md text-xl leading-snug text-cream">
+            &ldquo;{site.description}&rdquo;
           </p>
-          <p className="mt-3 max-w-xs text-sm leading-relaxed">
-            {site.description}
-          </p>
-          <div className="mt-4 flex gap-4 text-sm">
+          <div className="mt-6 flex gap-5 mono text-xs uppercase tracking-[0.2em]">
             {site.social.facebook && (
-              <a href={site.social.facebook} className="hover:text-brand" target="_blank" rel="noreferrer">
+              <a href={site.social.facebook} className="neon-link" target="_blank" rel="noreferrer">
                 Facebook
               </a>
             )}
             {site.social.instagram && (
-              <a href={site.social.instagram} className="hover:text-brand" target="_blank" rel="noreferrer">
+              <a href={site.social.instagram} className="neon-link" target="_blank" rel="noreferrer">
                 Instagram
               </a>
             )}
             {site.social.tiktok && (
-              <a href={site.social.tiktok} className="hover:text-brand" target="_blank" rel="noreferrer">
+              <a href={site.social.tiktok} className="neon-link" target="_blank" rel="noreferrer">
                 TikTok
               </a>
             )}
           </div>
         </div>
 
-        {/* Contact */}
         <div>
-          <h3 className="font-display text-lg font-semibold text-cream">Contact</h3>
-          <ul className="mt-4 space-y-2 text-sm">
+          <p className="eyebrow text-neon">Contact</p>
+          <ul className="mt-4 space-y-3 mono text-sm">
             <li>
-              <a href={phoneHref} className="hover:text-brand">
+              <a href={phoneHref} className="neon-link">
                 {site.phone}
               </a>
             </li>
             <li>
-              <a href={`mailto:${site.email}`} className="hover:text-brand">
+              <a href={`mailto:${site.email}`} className="neon-link break-all">
                 {site.email}
               </a>
             </li>
             <li>
-              <a href={site.mapsUrl} target="_blank" rel="noreferrer" className="hover:text-brand">
+              <a href={site.mapsUrl} target="_blank" rel="noreferrer" className="neon-link">
                 {addressLine}
               </a>
             </li>
           </ul>
         </div>
 
-        {/* Program */}
         <div>
-          <h3 className="font-display text-lg font-semibold text-cream">Program</h3>
-          <ul className="mt-4 space-y-2 text-sm">
+          <p className="eyebrow text-neon">Program</p>
+          <ul className="mt-4 space-y-2 mono text-sm">
             {site.hours.map((h) => (
               <li key={h.days} className="flex justify-between gap-4">
-                <span>{h.days}</span>
-                <span className="text-cream/60">{h.time}</span>
+                <span className="text-cream/70">{h.days}</span>
+                <span className="text-cream">{h.time}</span>
               </li>
             ))}
           </ul>
-          <Link
-            href="/rezervari"
-            className="mt-5 inline-block rounded-full bg-brand px-5 py-2 text-sm font-semibold text-ink hover:bg-brand-dark"
-          >
-            Rezervă o masă
+          <Link href="/rezervari" className="btn-neon mt-6 text-xs">
+            Rezervă
           </Link>
         </div>
       </div>
 
-      <div className="border-t border-white/10">
-        <div className="container-page flex flex-col items-center justify-between gap-2 py-5 text-xs text-cream/50 sm:flex-row">
+      <div className="border-t border-ink-mid">
+        <div className="container-wide flex flex-col items-center justify-between gap-2 py-6 mono text-[0.7rem] uppercase tracking-[0.18em] text-cream/40 sm:flex-row">
           <p>
-            © {new Date().getFullYear()} {site.name} {site.city}. Toate drepturile rezervate.
+            © {new Date().getFullYear()} {site.name} {site.city}
           </p>
-          <p>Site realizat cu Next.js.</p>
+          <p>Open late · cash &amp; card</p>
         </div>
       </div>
     </footer>

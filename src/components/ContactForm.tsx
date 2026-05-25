@@ -32,13 +32,15 @@ export function ContactForm() {
 
   if (status === "success") {
     return (
-      <div className="rounded-2xl border border-green-200 bg-green-50 p-6 text-center text-ink">
-        <p className="text-3xl">✅</p>
-        <p className="mt-2 font-medium">Mesaj trimis! Revenim cât de curând.</p>
+      <div className="border border-success/40 bg-success/5 p-8 text-center">
+        <p className="display-xl text-4xl text-success">✓ Trimis</p>
+        <p className="mt-3 text-sm text-cream/70">
+          Revenim cât de curând cu un răspuns.
+        </p>
         <button
           type="button"
           onClick={() => setStatus("idle")}
-          className="mt-4 text-sm font-semibold text-brand-dark underline-offset-4 hover:underline"
+          className="mono mt-5 text-xs uppercase tracking-[0.18em] text-mustard neon-link"
         >
           Trimite alt mesaj
         </button>
@@ -53,7 +55,7 @@ export function ContactForm() {
         value={form.name}
         onChange={update("name")}
         placeholder="Numele tău"
-        className={inputClass}
+        className="input-dark"
       />
       <input
         required
@@ -61,7 +63,7 @@ export function ContactForm() {
         value={form.email}
         onChange={update("email")}
         placeholder="Email"
-        className={inputClass}
+        className="input-dark"
       />
       <textarea
         required
@@ -69,21 +71,18 @@ export function ContactForm() {
         value={form.message}
         onChange={update("message")}
         placeholder="Mesajul tău..."
-        className={inputClass}
+        className="input-dark resize-none"
       />
       {status === "error" && (
-        <p className="text-sm text-red-600">Eroare la trimitere. Încearcă din nou.</p>
+        <p className="mono text-xs text-brick">Eroare la trimitere. Încearcă din nou.</p>
       )}
       <button
         type="submit"
         disabled={status === "sending"}
-        className="rounded-full bg-ink px-6 py-3 font-semibold text-cream transition-colors hover:bg-ink-soft disabled:opacity-60"
+        className="btn-neon justify-center disabled:opacity-60"
       >
-        {status === "sending" ? "Se trimite..." : "Trimite mesajul"}
+        {status === "sending" ? "Se trimite..." : "Trimite mesajul →"}
       </button>
     </form>
   );
 }
-
-const inputClass =
-  "w-full rounded-lg border border-ink/15 bg-white px-4 py-2.5 text-ink outline-none transition-colors focus:border-brand";

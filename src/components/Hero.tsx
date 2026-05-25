@@ -1,68 +1,93 @@
+import Image from "next/image";
 import Link from "next/link";
 import { site, phoneHref } from "@/data/site";
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden bg-ink text-cream">
-      {/* Accent decorativ */}
+    <section className="relative -mt-20 overflow-hidden bg-ink pt-20 text-cream">
+      {/* Atmospheric glows */}
       <div
         aria-hidden
-        className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-brand/20 blur-3xl"
+        className="pointer-events-none absolute -right-40 top-1/4 h-[36rem] w-[36rem] rounded-full bg-neon/12 blur-[120px]"
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute -bottom-40 -left-24 h-96 w-96 rounded-full bg-brick/20 blur-3xl"
+        className="pointer-events-none absolute -left-40 bottom-0 h-[28rem] w-[28rem] rounded-full bg-mustard/10 blur-[120px]"
       />
 
-      <div className="container-page relative grid items-center gap-10 py-20 md:grid-cols-2 md:py-28">
-        <div>
-          <p className="inline-flex items-center gap-2 rounded-full border border-brand/40 px-4 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-brand">
+      <div className="container-wide relative grid items-center gap-12 py-20 md:grid-cols-[1.05fr_0.95fr] md:py-28 lg:py-32">
+        {/* Left — monumental headline */}
+        <div className="rise relative z-10">
+          <p className="eyebrow flex items-center gap-3 text-neon">
+            <span className="h-px w-10 bg-neon" />
             American Kitchen · Est. {site.openedYear}
           </p>
-          <h1 className="mt-5 font-display text-5xl font-bold leading-[1.05] sm:text-6xl">
-            {site.tagline}
+
+          <h1 className="mt-7 display-huge text-[clamp(3.5rem,9vw,7.5rem)] text-cream">
+            <span className="block">Burgers,</span>
+            <span className="block text-neon">grills</span>
+            <span className="block">
+              &amp; <span className="editorial normal-case tracking-normal text-mustard">late nights</span>.
+            </span>
           </h1>
-          <p className="mt-5 max-w-md text-lg leading-relaxed text-cream/75">
+
+          <p className="mt-8 max-w-md text-base leading-relaxed text-cream/70">
             {site.description}
           </p>
-          <div className="mt-8 flex flex-wrap gap-4">
-            <Link
-              href="/rezervari"
-              className="rounded-full bg-brand px-7 py-3 font-semibold text-ink transition-colors hover:bg-brand-dark"
-            >
-              Rezervă o masă
+
+          <div className="mt-10 flex flex-wrap items-center gap-4">
+            <Link href="/rezervari" className="btn-neon">
+              Rezervă o masă →
             </Link>
-            <Link
-              href="/meniu"
-              className="rounded-full border border-cream/30 px-7 py-3 font-semibold text-cream transition-colors hover:border-brand hover:text-brand"
-            >
+            <Link href="/meniu" className="btn-ghost">
               Vezi meniul
             </Link>
-            <a
-              href={phoneHref}
-              className="rounded-full px-3 py-3 font-semibold text-cream/80 underline-offset-4 hover:text-brand hover:underline"
-            >
+            <a href={phoneHref} className="mono ml-1 text-sm text-cream/55 neon-link">
               {site.phone}
             </a>
           </div>
         </div>
 
-        {/* Card "vizual" — înlocuiește ușor cu o imagine reală a localului */}
+        {/* Right — photo with diner ticket overlay */}
         <div className="relative">
-          <div className="aspect-[4/5] w-full rounded-3xl border border-white/10 bg-gradient-to-br from-ink-soft to-brick/30 p-8">
-            <div className="flex h-full flex-col justify-between">
-              <span className="font-display text-7xl text-brand/30">“</span>
-              <div>
-                <p className="font-display text-2xl leading-snug">
-                  Gust autentic american, în inima Timișoarei.
-                </p>
-                <p className="mt-4 text-sm uppercase tracking-[0.2em] text-cream/50">
-                  Burgers · Grills · Pasta · Kids zone
-                </p>
-              </div>
-            </div>
+          <div className="relative aspect-[4/5] w-full overflow-hidden border border-ink-mid">
+            <Image
+              src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=900&q=80"
+              alt="Burger juicy american-style"
+              fill
+              priority
+              sizes="(max-width: 768px) 100vw, 50vw"
+              className="object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/30 to-transparent" />
           </div>
-          {/* 📸 TODO: înlocuiește cardul de mai sus cu <Image> și o poză reală a localului */}
+
+          {/* Diner ticket — overlapping */}
+          <div className="absolute -bottom-6 -left-6 hidden max-w-xs border border-neon bg-ink/95 p-5 backdrop-blur md:block">
+            <p className="eyebrow text-mustard">Tonight&apos;s plate</p>
+            <p className="mt-2 editorial text-2xl leading-tight">
+              &ldquo;Classic Brooklyn Burger, smoked ribeye, fries cu sare grunjoasă.&rdquo;
+            </p>
+            <p className="mono mt-3 text-xs text-cream/50">
+              — Open until midnight Fri–Sat
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* Marquee strip */}
+      <div className="relative overflow-hidden border-y border-ink-mid bg-ink py-4">
+        <div className="marquee gap-12">
+          {[...Array(2)].map((_, i) => (
+            <div key={i} className="flex shrink-0 items-center gap-12 pr-12">
+              {["Burgers", "Grills", "Pasta", "Late Nights", "Kids zone", "Cheesecake NY", "Ribeye", "Coaste BBQ"].map((w, j) => (
+                <span key={j} className="flex items-center gap-12">
+                  <span className="display-xl text-3xl text-cream/85">{w}</span>
+                  <span className="text-neon">◆</span>
+                </span>
+              ))}
+            </div>
+          ))}
         </div>
       </div>
     </section>

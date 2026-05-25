@@ -1,20 +1,30 @@
 import type { Metadata } from "next";
-import { Inter, Playfair_Display } from "next/font/google";
+import { Anton, Fraunces, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { site } from "@/data/site";
 
-const sans = Inter({
-  subsets: ["latin"],
-  variable: "--font-sans",
-  display: "swap",
-});
-
-const display = Playfair_Display({
+const display = Anton({
   subsets: ["latin"],
   variable: "--font-display",
   display: "swap",
+  weight: "400",
+});
+
+const editorial = Fraunces({
+  subsets: ["latin"],
+  variable: "--font-editorial",
+  display: "swap",
+  weight: ["400", "600"],
+  style: ["italic", "normal"],
+});
+
+const mono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
+  display: "swap",
+  weight: ["400", "500", "700"],
 });
 
 export const metadata: Metadata = {
@@ -37,8 +47,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="ro" className={`${sans.variable} ${display.variable}`}>
+    <html lang="ro" className={`${display.variable} ${editorial.variable} ${mono.variable}`}>
       <body className="flex min-h-screen flex-col">
+        <div className="noise-overlay" aria-hidden />
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />

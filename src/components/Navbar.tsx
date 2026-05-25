@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { site, phoneHref } from "@/data/site";
 
 const links = [
@@ -15,24 +15,38 @@ const links = [
 export function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-ink/95 backdrop-blur">
-      <nav className="container-page flex h-16 items-center justify-between gap-4">
+    <header
+      className={`sticky top-0 z-50 transition-all duration-300 ${
+        scrolled
+          ? "border-b border-ink-mid/80 bg-ink/92 backdrop-blur-md"
+          : "border-b border-transparent bg-transparent"
+      }`}
+    >
+      <nav className="container-wide flex h-20 items-center justify-between gap-4">
         <Link
           href="/"
-          className="font-display text-2xl font-bold tracking-tight text-cream"
+          className="flex items-baseline gap-2"
           onClick={() => setOpen(false)}
         >
-          {site.name}
-          <span className="text-brand">.</span>
-          <span className="ml-1 align-middle text-xs font-sans font-normal uppercase tracking-[0.2em] text-cream/60">
-            {site.city}
+          <span className="display-xl text-2xl text-cream">
+            {site.name}
+          </span>
+          <span className="mono text-[0.65rem] tracking-[0.28em] text-neon">
+            ◆ {site.city.toUpperCase()}
           </span>
         </Link>
 
-        {/* Linkuri desktop */}
-        <ul className="hidden items-center gap-7 md:flex">
+        <ul className="hidden items-center gap-9 md:flex">
           {links.map((link) => {
             const active =
               link.href === "/"
@@ -43,8 +57,8 @@ export function Navbar() {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className={`text-sm font-medium transition-colors hover:text-brand ${
-                    active ? "text-brand" : "text-cream/80"
+                  className={`eyebrow neon-link ${
+                    active ? "text-neon" : "text-cream/85"
                   }`}
                 >
                   {link.label}
@@ -53,55 +67,47 @@ export function Navbar() {
             );
           })}
           <li>
-            <Link
-              href="/rezervari"
-              className="rounded-full bg-brand px-5 py-2 text-sm font-semibold text-ink transition-colors hover:bg-brand-dark"
-            >
-              Rezervă o masă
+            <Link href="/rezervari" className="btn-neon">
+              Rezervă
             </Link>
           </li>
         </ul>
 
-        {/* Buton meniu mobil */}
         <button
           type="button"
           aria-label="Deschide meniul"
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
-          className="grid h-10 w-10 place-items-center rounded-lg text-cream md:hidden"
+          className="grid h-11 w-11 place-items-center border border-cream/20 text-cream md:hidden"
         >
-          <span className="text-2xl leading-none">{open ? "✕" : "☰"}</span>
+          <span className="text-xl leading-none">{open ? "✕" : "≡"}</span>
         </button>
       </nav>
 
-      {/* Meniu mobil */}
       {open && (
-        <div className="border-t border-white/10 bg-ink md:hidden">
-          <ul className="container-page flex flex-col py-3">
+        <div className="border-t border-ink-mid bg-ink md:hidden">
+          <ul className="container-page flex flex-col py-4">
             {links.map((link) => (
               <li key={link.href}>
                 <Link
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className="block py-3 text-cream/90 hover:text-brand"
+                  className="block py-3 font-display text-2xl uppercase tracking-wide text-cream hover:text-neon"
                 >
                   {link.label}
                 </Link>
               </li>
             ))}
-            <li className="mt-2 flex gap-3">
+            <li className="mt-3 flex gap-3">
               <Link
                 href="/rezervari"
                 onClick={() => setOpen(false)}
-                className="flex-1 rounded-full bg-brand px-5 py-3 text-center text-sm font-semibold text-ink"
+                className="btn-neon flex-1 justify-center"
               >
-                Rezervă o masă
+                Rezervă
               </Link>
-              <a
-                href={phoneHref}
-                className="flex-1 rounded-full border border-cream/30 px-5 py-3 text-center text-sm font-semibold text-cream"
-              >
-                Sună acum
+              <a href={phoneHref} className="btn-ghost flex-1 justify-center">
+                Sună
               </a>
             </li>
           </ul>

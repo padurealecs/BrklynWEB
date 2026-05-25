@@ -2,7 +2,7 @@ export function SectionHeading({
   eyebrow,
   title,
   subtitle,
-  light = false,
+  light = true,
   center = false,
 }: {
   eyebrow?: string;
@@ -14,19 +14,28 @@ export function SectionHeading({
   return (
     <div className={center ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}>
       {eyebrow && (
-        <p className="text-sm font-semibold uppercase tracking-[0.25em] text-brand">
+        <p
+          className={`eyebrow flex items-center gap-3 ${
+            center ? "justify-center" : ""
+          } text-neon`}
+        >
+          <span className="h-px w-8 bg-neon" />
           {eyebrow}
         </p>
       )}
       <h2
-        className={`mt-2 font-display text-3xl font-bold sm:text-4xl ${
+        className={`display-xl mt-4 text-[clamp(2.25rem,5vw,3.75rem)] ${
           light ? "text-cream" : "text-ink"
         }`}
       >
         {title}
       </h2>
       {subtitle && (
-        <p className={`mt-3 text-base leading-relaxed ${light ? "text-cream/70" : "text-ink/70"}`}>
+        <p
+          className={`mt-4 text-base leading-relaxed ${
+            light ? "text-cream/65" : "text-ink/70"
+          }`}
+        >
           {subtitle}
         </p>
       )}

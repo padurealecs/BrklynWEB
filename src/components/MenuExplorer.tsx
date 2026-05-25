@@ -12,8 +12,8 @@ export function MenuExplorer() {
 
   return (
     <div>
-      {/* Filtre pe categorii */}
-      <div className="sticky top-16 z-30 -mx-5 mb-10 overflow-x-auto bg-cream/90 px-5 py-3 backdrop-blur">
+      {/* Filter strip — diner board */}
+      <div className="sticky top-20 z-30 -mx-6 mb-12 overflow-x-auto border-y border-ink-mid bg-ink/95 px-6 py-3 backdrop-blur">
         <div className="flex gap-2">
           <FilterButton
             label="Toate"
@@ -31,21 +31,25 @@ export function MenuExplorer() {
         </div>
       </div>
 
-      {/* Categorii + produse */}
-      <div className="space-y-14">
-        {visible.map((category) => (
-          <section key={category.id} id={category.id} className="scroll-mt-28">
-            <div className="mb-5 flex items-baseline justify-between gap-4 border-b border-ink/10 pb-3">
-              <h2 className="font-display text-2xl font-bold text-ink sm:text-3xl">
+      <div className="space-y-20">
+        {visible.map((category, catIdx) => (
+          <section key={category.id} id={category.id} className="scroll-mt-32">
+            <header className="mb-8 grid gap-6 md:grid-cols-[auto_1fr_auto] md:items-end md:gap-10 md:border-b md:border-ink-mid md:pb-6">
+              <span className="mono text-xs text-neon">
+                ◆ {String(catIdx + 1).padStart(2, "0")} / {menu.length}
+              </span>
+              <h2 className="display-huge text-[clamp(2.5rem,6vw,4.5rem)] text-cream">
                 {category.title}
               </h2>
               {category.blurb && (
-                <p className="hidden text-sm text-ink/50 sm:block">{category.blurb}</p>
+                <p className="max-w-sm text-sm leading-relaxed text-cream/55 md:text-right">
+                  {category.blurb}
+                </p>
               )}
-            </div>
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {category.items.map((item) => (
-                <MenuItemCard key={item.name} item={item} />
+            </header>
+            <div>
+              {category.items.map((item, i) => (
+                <MenuItemCard key={item.name} item={item} index={i} />
               ))}
             </div>
           </section>
@@ -68,10 +72,10 @@ function FilterButton({
     <button
       type="button"
       onClick={onClick}
-      className={`whitespace-nowrap rounded-full border px-4 py-1.5 text-sm font-medium transition-colors ${
+      className={`mono whitespace-nowrap border px-3.5 py-1.5 text-[0.7rem] uppercase tracking-[0.16em] transition-colors ${
         active
-          ? "border-brand bg-brand text-ink"
-          : "border-ink/15 bg-white text-ink/70 hover:border-brand hover:text-brand-dark"
+          ? "border-neon bg-neon text-ink"
+          : "border-cream/15 bg-transparent text-cream/65 hover:border-cream/40 hover:text-cream"
       }`}
     >
       {label}
